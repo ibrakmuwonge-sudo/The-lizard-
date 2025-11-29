@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🦎 The Lizard — Tech Blog</title>
+  <style>
+    /* Simple reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f2f7f5;
+      color: #222;
+      line-height: 1.5;
+      -webkit-font-smoothing:antialiased;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,#20332a,#2d2d2d);
+      color: #fff;
+      padding: 16px 20px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .brand {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .brand h1{
+      font-size:28px;
+      margin:0;
+      color:#2ecc71; /* green for The Lizard */
+      font-weight:700;
+      display:inline-block;
+    }
+    .brand .subtitle{
+      color:#fff;
+      font-weight:600;
+      margin-left:6px;
+      font-size:18px;
+    }
+    .logo {
+      width:56px;
+      height:56px;
+      border-radius:8px;
+      background: white;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .logo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Nav */
+    nav{
+      background:#2f3a36;
+      padding:8px 12px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:20;
+    }
+    nav a{
+      color:#e9f6f1;
+      margin:0 10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    /* Container */
+    .container{
+      max-width:1000px;
+      margin:22px auto;
+      padding:18px;
+    }
+
+    .banner{
+      width:100%;
+      border-radius:12px;
+      height:200px;
+      object-fit:cover;
+      display:block;
+      margin-bottom:18px;
+      background:linear-gradient(90deg,#e6f7f4,#ffffff);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:10px;
+      padding:16px;
+      box-shadow: 0 6px 18px rgba(16,24,20,0.06);
+      min-height:150px;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 12px 26px rgba(16,24,20,0.09); }
+
+    .card h3{ color:#1f7a6d; margin-bottom:8px; }
+    .card p{ color:#444; font-size:14px; }
+
+    footer{
+      margin-top:28px;
+      text-align:center;
+      color:#fff;
+      background:#22302b;
+      padding:16px;
+      border-radius:8px;
+      max-width:1000px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* small devices */
+    @media (max-width:520px){
+      .brand h1{ font-size:20px; }
+      .brand .subtitle{ font-size:14px; }
+      .logo{ width:48px; height:48px; }
+      .banner{ height:140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="brand" aria-label="The Lizard brand">
+      <div class="logo" aria-hidden="true">
+        <!-- embedded svg fallback lizard graphic (so there's always something) -->
+        <img alt="Lizard logo" src="data:image/svg+xml;utf8,
+          %3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232ecc71'/%3E%3Cpath d='M9 39c4-9 14-11 22-12 6-1 11 1 16 4 3 2 6 1 8-1' fill='none' stroke='%231b2' stroke-width='2'/%3E%3C/svg%3E" />
+      </div>
+      <div>
+        <h1>🦎 The Lizard</h1>
+        <div class="subtitle">Tech Fields Blog</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="#software-engineering">Software Engineering</a>
+    <a href="#cybersecurity">Cybersecurity</a>
+    <a href="#data-science">Data Science</a>
+    <a href="#ai">Artificial Intelligence</a>
+    <a href="#networking">Networking</a>
+    <a href="#cloud">Cloud</a>
+  </nav>
+
+  <!-- Main -->
+  <main class="container" role="main">
+    <!-- Banner: uses an image URL but will display fine even if image blocked -->
+    <img class="banner" alt="Technology banner"
+         src="https://i.imgur.com/FGkV9zV.jpeg"
+         onerror="this.style.background='linear-gradient(90deg,#cfeee7,#f8fff9)'; this.alt='Technology banner (image failed to load)';" />
+
+    <section class="grid" aria-label="Tech fields list">
+      <article id="software-engineering" class="card" aria-labelledby="se-title">
+        <h3 id="se-title">Software Engineering</h3>
+        <p>Designing, building and maintaining software systems. Areas: system design, web & mobile, embedded systems, software testing and cryptography engineering.</p>
+      </article>
+
+      <article id="cybersecurity" class="card" aria-labelledby="cs-title">
+        <h3 id="cs-title">Cybersecurity</h3>
+        <p>Protecting systems and data — includes penetration testing, network security, incident response, cryptography, and digital forensics.</p>
+      </article>
+
+      <article id="data-science" class="card" aria-labelledby="ds-title">
+        <h3 id="ds-title">Data Science</h3>
+        <p>Using statistics and programming to extract insight from data: data engineering, ML models, visualization, and analytics.</p>
+      </article>
+
+      <article id="ai" class="card" aria-labelledby="ai-title">
+        <h3 id="ai-title">Artificial Intelligence</h3>
+        <p>Machine learning, NLP, computer vision and robotics — building systems that learn and reason.</p>
+      </article>
+
+      <article id="networking" class="card" aria-labelledby="net-title">
+        <h3 id="net-title">Networking</h3>
+        <p>Routing, switching, wireless and cloud networking — the infrastructure that connects machines.</p>
+      </article>
+
+      <article id="cloud" class="card" aria-labelledby="cloud-title">
+        <h3 id="cloud-title">Cloud Computing</h3>
+        <p>Distributed infrastructure, DevOps, virtualization and serverless — delivering compute and storage on demand.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 🦎 The Lizard — Tech Knowledge Hub
+  </footer>
+
+  <script>
+    // Small sanity-check so you see console output if opened in browser devtools
+    console.log("🦎 The Lizard page loaded — if you see no text, check the file was saved as .html and opened in a browser.");
+  </script>
+</body>
+</html>
